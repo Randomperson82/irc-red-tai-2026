@@ -18,11 +18,13 @@ public class RobotContainer {
   private final Drivetrain drivetrain = new Drivetrain();
   public final CommandNiDsXboxController controller = new CommandNiDsXboxController(0);
   private final Command driveCommand = drivetrain.driveCommand(controller);
-
   private final Shooter shooter = new Shooter();
   private final Feeder feederWrapper = new Feeder();
-  private final Trigger longShot = controller.b();
-  private final Trigger shortShot = controller.a();
+
+  private final Trigger longShot = controller.y();
+  private final Trigger shortShot = controller.b();
+  private final Trigger reverseFeeder = controller.x();
+  // private final Trigger aBind = controller.a();
   private final Trigger feeder = controller.rightBumper();
 
   public RobotContainer() {
@@ -31,9 +33,10 @@ public class RobotContainer {
   }
 
   private void configureBindings() {
-    longShot.whileTrue(shooter.drumCommand(.5));
-    shortShot.whileTrue(shooter.drumCommand(.3));
-    feeder.whileTrue(feederWrapper.feedCommand(.25));
+    longShot.whileTrue(shooter.drumCommand(0.5));
+    shortShot.whileTrue(shooter.drumCommand(0.3));
+    reverseFeeder.whileTrue(feederWrapper.feedCommand(-0.7));
+    feeder.whileTrue(feederWrapper.feedCommand(0.7));
   }
 
   public Command getAutonomousCommand() {
