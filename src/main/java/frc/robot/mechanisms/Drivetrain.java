@@ -17,7 +17,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 public class Drivetrain implements Mechanism {
 
     private static final double NORMAL_MAX_SPEED = 0.5;
-    private static final double SLOW_MAX_SPEED = 0.3;
+    private static final double SLOW_MAX_SPEED = 0.15;
 
     // declaring motor controls
     private final SparkMax leftMotor = new SparkMax(2, MotorType.kBrushless);
