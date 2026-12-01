@@ -24,7 +24,7 @@ public class RobotContainer {
   private final Trigger longShot = controller.y();
   private final Trigger shortShot = controller.b();
   private final Trigger reverseFeeder = controller.x();
-  // private final Trigger aBind = controller.a();
+  private final Trigger idkShot = controller.a();
   private final Trigger feeder = controller.rightBumper();
 
   public RobotContainer() {
@@ -33,8 +33,13 @@ public class RobotContainer {
   }
 
   private void configureBindings() {
-    longShot.whileTrue(shooter.drumCommand(0.5));
-    shortShot.whileTrue(shooter.drumCommand(0.3));
+    // 11 feet
+    longShot.toggleOnTrue(shooter.drumCommand(1.25));
+    // 5 feet
+    shortShot.toggleOnTrue(shooter.drumCommand(0.4));
+    // didnt measure yet
+    idkShot.toggleOnTrue(shooter.drumCommand(0.7));
+
     reverseFeeder.whileTrue(feederWrapper.feedCommand(-0.7));
     feeder.whileTrue(feederWrapper.feedCommand(0.7));
   }
