@@ -33,6 +33,8 @@ public class RobotContainer {
   }
 
   private void configureBindings() {
+    // the drum is measured in rotaitons per seconds btw.
+
     // 11 feet
     longShot.toggleOnTrue(shooter.drumCommand(1.25));
     // 5 feet

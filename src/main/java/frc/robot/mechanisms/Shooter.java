@@ -19,7 +19,6 @@ public class Shooter implements Mechanism {
   private final TalonFXConfiguration shooterConfig = new TalonFXConfiguration();
 
   public Shooter() {
-
     shooterConfig.MotorOutput.withInverted(InvertedValue.Clockwise_Positive);
     shooterConfig.CurrentLimits.withStatorCurrentLimit(60.0)
         .withStatorCurrentLimitEnable(true)
@@ -32,8 +31,9 @@ public class Shooter implements Mechanism {
     shooter.stopMotor();
   }
 
-  private void drumSpeed(double shooterSpeed) {
-    shooter.setControl(velocityRequest.withVelocity(shooterSpeed));
+  private void drumSpeed(double rps) {
+    // targets a velocity, which is rps
+    shooter.setControl(velocityRequest.withVelocity(rps));
   }
 
   public Command drumCommand(double shooterSpeed) {
