@@ -15,9 +15,10 @@ public class Feeder implements Mechanism {
   private final SparkMaxConfig motorConfig1 = new SparkMaxConfig();
 
   public Feeder() {
+    motorConfig1.apply(SparkMaxConfig.Presets.CTRE_Minion);
     motorConfig1.inverted(false);
-    motorConfig1.smartCurrentLimit(40);
-    motorConfig1.secondaryCurrentLimit(80);
+    motorConfig1.smartCurrentLimit(30);
+    motorConfig1.secondaryCurrentLimit(60);
     feederMotor.configure(motorConfig1, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
 
   }
