@@ -36,11 +36,11 @@ public class RobotContainer {
     // the drum is measured in rotaitons per seconds btw.
 
     // 11 feet
-    longShot.toggleOnTrue(shooter.drumCommand(1.25));
+    longShot.toggleOnTrue(shooter.drumCommand(93));
     // 5 feet
-    shortShot.toggleOnTrue(shooter.drumCommand(0.4));
+    shortShot.toggleOnTrue(shooter.drumCommand(96));
     // didnt measure yet
-    idkShot.toggleOnTrue(shooter.drumCommand(0.7));
+    idkShot.toggleOnTrue(shooter.drumCommand(100));
 
     reverseFeeder.whileTrue(feederWrapper.feedCommand(-0.7));
     feeder.whileTrue(feederWrapper.feedCommand(0.7));
