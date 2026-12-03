@@ -18,7 +18,7 @@ public class RobotContainer {
   private final Drivetrain drivetrain = new Drivetrain();
   public final CommandNiDsXboxController controller = new CommandNiDsXboxController(0);
   private final Command driveCommand = drivetrain.driveCommand(controller);
-  private final Shooter shooter = new Shooter();
+  public final Shooter shooter = new Shooter();
   private final Feeder feederWrapper = new Feeder();
 
   private final Trigger longShot = controller.y();

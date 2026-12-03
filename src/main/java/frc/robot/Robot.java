@@ -23,6 +23,7 @@ public class Robot extends TimedRobot {
   @Override
   public void robotPeriodic() {
     Scheduler.getDefault().run();
+    m_robotContainer.shooter.debug();
   }
 
   @Override
