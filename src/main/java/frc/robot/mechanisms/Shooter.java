@@ -19,12 +19,12 @@ public class Shooter implements Mechanism {
   private final TalonFXConfiguration shooterConfig = new TalonFXConfiguration();
 
   public Shooter() {
-    shooterConfig.Slot0.withKV(0.1).withKP(0.5);
+    shooterConfig.Slot0.withKV(0.105).withKP(0.6);
 
     shooterConfig.MotorOutput.withInverted(InvertedValue.Clockwise_Positive);
-    shooterConfig.CurrentLimits.withStatorCurrentLimit(60.0)
+    shooterConfig.CurrentLimits.withStatorCurrentLimit(120.0)
         .withStatorCurrentLimitEnable(true)
-        .withSupplyCurrentLimit(30)
+        .withSupplyCurrentLimit(40)
         .withSupplyCurrentLimitEnable(true);
     shooter.getConfigurator().apply(shooterConfig);
   }

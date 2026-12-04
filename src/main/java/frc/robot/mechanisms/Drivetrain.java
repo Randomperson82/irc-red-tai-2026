@@ -16,14 +16,14 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class Drivetrain implements Mechanism {
 
-    private static final double NORMAL_MAX_SPEED = 0.5;
+    private static final double NORMAL_MAX_SPEED = 0.7;
     private static final double SLOW_MAX_SPEED = 0.15;
 
     // declaring motor controls
     private final SparkMax leftMotor = new SparkMax(2, MotorType.kBrushless);
     private final SparkMax rightMotor = new SparkMax(1, MotorType.kBrushless);
-    private SparkMaxConfig leftMotorConfig = new SparkMaxConfig();
-    private SparkMaxConfig rightMotorConfig = new SparkMaxConfig();
+    private final SparkMaxConfig leftMotorConfig = new SparkMaxConfig();
+    private final SparkMaxConfig rightMotorConfig = new SparkMaxConfig();
 
     // max speed robot can go
     private double maxSpeed = NORMAL_MAX_SPEED;
@@ -62,7 +62,7 @@ public class Drivetrain implements Mechanism {
         double deadBand = 0.1;
 
         return runRepeatedly(() -> {
-            maxSpeed = controller.leftBumper().getAsBoolean() ? MathUtil.interpolate(SLOW_MAX_SPEED, NORMAL_MAX_SPEED, (controller.getRightTriggerAxis() + 1) / 2) : NORMAL_MAX_SPEED;
+            maxSpeed = controller.leftBumper().getAsBoolean() ? MathUtil.interpolate(SLOW_MAX_SPEED, NORMAL_MAX_SPEED, controller.getRightTriggerAxis()) : NORMAL_MAX_SPEED;
             
             // debug
             // System.out.println("LEFT raw" + controller.getLeftY());
