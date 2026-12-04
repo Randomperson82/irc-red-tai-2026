@@ -49,6 +49,6 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
 
 
-    return AutoFactory.autoCommand(drivetrain, shooter);
+    return AutoFactory.autoCommand(drivetrain, shooter, feederWrapper);
   }
 }
