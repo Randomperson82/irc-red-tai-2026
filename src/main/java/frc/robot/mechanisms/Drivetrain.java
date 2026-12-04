@@ -62,7 +62,7 @@ public class Drivetrain implements Mechanism {
         double deadBand = 0.1;
 
         return runRepeatedly(() -> {
-            maxSpeed = controller.leftBumper().getAsBoolean() ? MathUtil.interpolate(SLOW_MAX_SPEED, NORMAL_MAX_SPEED, controller.getRightTriggerAxis()) : NORMAL_MAX_SPEED;
+            maxSpeed = controller.leftBumper().getAsBoolean() ? MathUtil.interpolate(SLOW_MAX_SPEED, NORMAL_MAX_SPEED, controller.getRightTriggerAxis()) : MathUtil.interpolate(NORMAL_MAX_SPEED, 1.0, controller.getRightTriggerAxis());
             
             // debug
             // System.out.println("LEFT raw" + controller.getLeftY());
